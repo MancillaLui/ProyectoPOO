@@ -12,12 +12,26 @@ if TYPE_CHECKING:
 
 class Curso:
     def __init__(self, id_curso: str, nombre: str, grado: str):
+        self._activo = True
         self._id_curso = id_curso
         self._nombre = nombre
         self._grado = grado
         self._docente: Docente | None = None            # impartido por 1
         self._estudiantes: list[Estudiante] = []        # 1..*
         self._unidades: list[UnidadTematica] = []       # composición 1..*
+
+    @property
+    def activo(self):
+        return self._activo
+
+    def establecer_activo(self, activo):
+        self._activo = bool(activo)
+
+    def actualizar(self, nombre, docente):
+        if not nombre.strip() or not docente.activo:
+            raise ValueError("Indica un nombre y un docente activo.")
+        self._nombre = nombre
+        self._set_docente(docente)
 
     def agregar_unidad(self, id_unidad: str, titulo: str) -> UnidadTematica:
         """Composición: el curso crea y es dueño de sus unidades."""
@@ -26,6 +40,8 @@ class Curso:
         return unidad
 
     def _set_docente(self, docente: Docente) -> None:
+        if self._docente and self in self._docente._cursos:
+            self._docente._cursos.remove(self)
         self._docente = docente
         docente._asociar_curso(self)
 

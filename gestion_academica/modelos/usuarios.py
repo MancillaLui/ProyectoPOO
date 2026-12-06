@@ -7,29 +7,51 @@ from typing import TYPE_CHECKING
 
 from .actividades import Asistencia, EntregaTarea, MaterialDidactico, Tarea
 from .evaluaciones import Examen, RendicionExamen
+from .credencial import Credencial
 
 if TYPE_CHECKING:
     from .academico import Curso, SesionClase
 
 
 class Usuario(ABC):
-    """Clase abstracta: identidad común a todo usuario de la plataforma."""
+    """Clase base con la identidad común de los usuarios de la plataforma."""
 
     def __init__(self, codigo_institucional: str, nombre: str, apellido: str,
                  correo: str, contrasenia: str):
+        self._activo = True
         self._codigo_institucional = codigo_institucional
         self._nombre = nombre
         self._apellido = apellido
         self._correo = correo
-        self._contrasenia = contrasenia
+        self._credencial = contrasenia if isinstance(contrasenia, Credencial) else Credencial(contrasenia)
+
+    @property
+    def activo(self):
+        return self._activo
+
+    def establecer_activo(self, activo):
+        self._activo = bool(activo)
+
+    def actualizar(self, nombre, apellido, correo, detalle):
+        if not nombre.strip() or not apellido.strip() or correo.count("@") != 1:
+            raise ValueError("Revisa el nombre, apellido y correo.")
+        self._nombre, self._apellido, self._correo = nombre, apellido, correo
+        if isinstance(self, Docente):
+            self._especialidad = detalle
+        elif isinstance(self, Estudiante):
+            self._seccion = detalle
 
     def autenticar(self, codigo: str, contrasenia: str) -> bool:
-        return self._codigo_institucional == codigo and self._contrasenia == contrasenia
+        return self.activo and self._codigo_institucional == codigo and self._credencial.verificar(contrasenia)
 
     def cambiar_contrasenia(self, actual: str, nueva: str) -> None:
-        if self._contrasenia != actual:
+        if not self._credencial.verificar(actual):
             raise ValueError("La contraseña actual es incorrecta")
-        self._contrasenia = nueva
+        self._credencial = Credencial(nueva)
+
+    @property
+    def credencial_hash(self) -> str:
+        return self._credencial.hash
 
     @property
     def codigo_institucional(self) -> str: return self._codigo_institucional

@@ -1,3 +1,14 @@
 __pycache__/
 *.py[cod]
 .venv/
+datos/*.db
+datos/*.db-journal
+datos/*.db-wal
+datos/*.db-shm
+datos/entregas/
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
+
+datos/respaldos/
+tmp/
