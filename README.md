@@ -2,6 +2,8 @@
 
 Aplicación web de gestión académica con React, una API FastAPI en Python y SQLite. Los modelos, servicios y repositorios implementan la lógica mediante programación orientada a objetos (POO). La interfaz incluye estudiantes, docentes, cursos, asistencia, tareas y evaluaciones.
 
+La [documentación completa en Markdown](docs/DOCUMENTACION_COMPLETA.md) reúne instalación, manual por rol, explicación de carpetas y archivos, importaciones, POO, diagramas, API, base de datos y pruebas.
+
 ## Funcionalidades
 
 - **Usuarios y matrícula.** El administrador registra usuarios, asigna docentes a cursos y matricula estudiantes.
