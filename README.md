@@ -10,11 +10,35 @@ Aplicación web de gestión académica con React, una API FastAPI en Python y SQ
 - **Entregas y calificaciones.** El sistema compara la fecha de entrega con la fecha límite para marcar entregas tardías. Las tareas se califican de 0 a 20 y pueden incluir observaciones.
 - **Evaluación de exámenes.** Las preguntas de verdadero o falso, opción múltiple y respuesta corta se califican automáticamente. Las preguntas abiertas se califican de forma manual. La nota del examen es la suma de los puntajes obtenidos.
 
-## Preparación inicial en Windows
+## Cómo ejecutar el proyecto en Windows
 
-Necesitas Python 3.10 o posterior y Node.js 20.19 o posterior compatible con Vite 7. La versión verificada utiliza Python 3.14 y Node.js 24.22.
+### 1. Requisitos
 
-Desde PowerShell, en la raíz del proyecto, prepara las dependencias y compila React.
+Instala **Python 3.11 o posterior**, Node.js compatible con Vite 7 (versión 20.19 o posterior de la rama 20, o cualquier versión a partir de 22.12) y Git si vas a clonar el repositorio. FastAPI, en la versión fijada por el proyecto, requiere Python 3.11 como mínimo. La versión comprobada utiliza Python 3.14 y Node.js 24.22. Necesitas conexión a Internet para descargar las dependencias la primera vez.
+
+Abre **PowerShell** y comprueba que los comandos estén disponibles:
+
+```powershell
+python --version
+node --version
+npm.cmd --version
+git --version
+```
+
+### 2. Descargar y abrir la carpeta
+
+Si todavía no tienes el proyecto, ejecuta:
+
+```powershell
+git clone https://github.com/MancillaLui/ProyectoPOO.git
+cd ProyectoPOO
+```
+
+También puedes descargar el ZIP desde GitHub, extraerlo y abrir una terminal dentro de la carpeta extraída. Si ya tienes el proyecto en tu equipo, abre directamente esa carpeta. Debes ver `sistema_educativo.py`, `requirements.txt` y la carpeta `frontend`.
+
+### 3. Preparar Python y React — solo la primera vez
+
+Ejecuta estos comandos **uno por uno** y espera a que termine cada uno:
 
 ```powershell
 python -m venv .venv
@@ -23,32 +47,82 @@ npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 ```
 
-## Ejecutar la aplicación web
+El primer comando crea el entorno de Python; el segundo instala la API y el generador de PDF. Los dos últimos instalan y compilan la interfaz React en `frontend/dist`. No necesitas activar el entorno virtual ni instalar SQLite por separado.
+
+### 4. Arrancar la aplicación
+
+Desde la raíz del proyecto, ejecuta:
 
 ```powershell
-python sistema_educativo.py
+.\.venv\Scripts\python.exe sistema_educativo.py
 ```
 
-El comando utiliza `.venv` si las dependencias están instaladas allí, inicia Python y abre el navegador en [Aula local](http://127.0.0.1:8000). React y la API se sirven desde el mismo proceso. Para cerrar el servidor, pulsa Ctrl+C en su terminal.
+Se abrirá el navegador en **[http://127.0.0.1:8000](http://127.0.0.1:8000)**. Si no se abre automáticamente, entra manualmente a esa dirección. Mantén la terminal abierta mientras utilices la aplicación.
 
-También puedes utilizar los siguientes comandos.
+React y la API funcionan desde el mismo servidor; para el uso normal basta con esta terminal. La primera apertura crea la base SQLite con 100 estudiantes y 10 docentes ficticios y puede tardar unos segundos. No tienes que importar una base de datos.
+
+### 5. Iniciar sesión
+
+| Rol | Código de ejemplo | Contraseña |
+| --- | --- | --- |
+| Administrador | `ADM001` | `AulaDemo2026` |
+| Docente | `DOC001` | `AulaDemo2026` |
+| Estudiante | `EST001` | `AulaDemo2026` |
+
+Para explorar todas las funciones, entra como administrador. Los accesos pertenecen a la carga inicial; las cuentas creadas después utilizan la contraseña indicada al registrarlas.
+
+### Volver a abrir y cerrar
+
+En las siguientes ocasiones, abre PowerShell en la carpeta del proyecto y ejecuta únicamente:
 
 ```powershell
-python -m gestion_academica
-python sistema_educativo.py --sin-navegador
-python sistema_educativo.py --puerto 8001
+.\.venv\Scripts\python.exe sistema_educativo.py
 ```
 
-La navegación incluye Inicio, Cursos, Estudiantes, Docentes, Tareas y Evaluaciones. Los formularios crean registros reales mediante la API y muestran confirmación o errores. Las fichas permiten matricular estudiantes existentes en otros cursos de su grado.
+Para detenerlo, pulsa **Ctrl+C** en la terminal. Los cambios guardados se conservan en `datos/aula.db`.
 
-El curso activo se elige en Tareas y Evaluaciones o al abrir una tarjeta de curso. Cada solicitud de escritura indica explícitamente el curso para evitar mezclar operaciones entre pestañas.
+También puedes usar `python sistema_educativo.py`: el iniciador intenta reutilizar `.venv` cuando Python no encuentra FastAPI. El comando con la ruta explícita del entorno evita confusiones entre instalaciones de Python.
+
+### Solución de problemas habituales
+
+| Problema | Qué hacer |
+| --- | --- |
+| `python` no se reconoce o abre Microsoft Store | Instala Python con la opción de añadirlo al PATH y abre otra terminal. Si tienes el lanzador de Python, utiliza `py` para crear `.venv`. |
+| `npm.cmd` o `node` no se reconoce | Instala Node.js y vuelve a abrir PowerShell. |
+| No se encuentra `sistema_educativo.py` o `requirements.txt` | Cambia a la raíz del proyecto, donde están ambos archivos. |
+| Falta FastAPI, Uvicorn o ReportLab | Repite `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` y arranca con el Python de `.venv`. |
+| Aparece el aviso de preparar React o falta `frontend/dist` | Ejecuta `npm.cmd --prefix frontend ci` y después `npm.cmd --prefix frontend run build`. |
+| El puerto 8000 está ocupado | Cierra la terminal del servidor anterior con Ctrl+C o utiliza el puerto alternativo indicado debajo. |
+| La página deja de cargar | Comprueba que la terminal del servidor siga abierta y usa la dirección y el puerto que muestra. |
+| No aparecen los últimos cambios de la interfaz | Ejecuta `npm.cmd --prefix frontend run build` y actualiza la página. Si cambió Python, reinicia también el servidor. |
+
+Para utilizar otro puerto:
+
+```powershell
+.\.venv\Scripts\python.exe sistema_educativo.py --puerto 8001
+```
+
+En ese caso, abre [http://127.0.0.1:8001](http://127.0.0.1:8001). Para iniciar el servidor sin abrir una pestaña automáticamente:
+
+```powershell
+.\.venv\Scripts\python.exe sistema_educativo.py --sin-navegador
+```
+
+La navegación incluye Inicio, Cursos, Estudiantes, Docentes, Tareas, Evaluaciones y Reportes. El administrador también dispone de Gestión de registros y Respaldos. En Tareas y Evaluaciones puedes seleccionar el curso, la unidad y la sesión.
 
 ### Desarrollo de la interfaz
 
 Para trabajar con recarga automática, inicia la API en una terminal y Vite en otra.
 
+Terminal 1 — servidor Python:
+
 ```powershell
-python sistema_educativo.py --sin-navegador
+.\.venv\Scripts\python.exe sistema_educativo.py --sin-navegador
+```
+
+Terminal 2 — interfaz React:
+
+```powershell
 npm.cmd --prefix frontend run dev
 ```
 
