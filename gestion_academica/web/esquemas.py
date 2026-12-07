@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, FiniteFloat, field_validator
 Texto = Annotated[str, Field(min_length=1)]
 
 
+# POO: herencia de Pydantic para compartir validación y campos entre contratos.
 class Operacion(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     revision: int = Field(ge=0)
@@ -30,6 +31,7 @@ class Persona(Operacion):
         return valor
 
 
+# POO: hereda los campos de Persona y añade la especialidad; no es la entidad Docente.
 class DocenteNuevo(Persona):
     especialidad: Texto
 

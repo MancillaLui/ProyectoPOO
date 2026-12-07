@@ -112,6 +112,7 @@ class TablaDatos(ttk.Frame):
         return self.objetos[int(seleccion[0])] if seleccion else None
 
 
+# POO: dataclass genera la inicialización; el objeto reúne datos y validación del campo.
 @dataclass
 class CampoFormulario:
     etiqueta: str
@@ -145,6 +146,7 @@ class CampoFormulario:
             raise ValueError("Selecciona una de las opciones disponibles.")
 
 
+# POO: hereda un diálogo y compone controles reutilizables para sus campos.
 class Formulario(tk.Toplevel):
     """Diálogo con campos tipados, errores locales y acciones siempre visibles."""
 

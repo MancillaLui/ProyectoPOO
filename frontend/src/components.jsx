@@ -138,6 +138,7 @@ export function Dialog({
   );
 }
 
+// Reutilización de componentes React por props; no es herencia entre clases.
 export function DataForm({
   modal,
   onSubmit,

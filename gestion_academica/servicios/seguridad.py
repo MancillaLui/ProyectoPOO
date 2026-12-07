@@ -7,12 +7,14 @@ from ..modelos.usuarios import Administrador, Docente, Estudiante
 from ..persistencia.conexion import BaseDatos
 
 
+# POO: herencia de Exception para representar errores propios de autorización.
 class ErrorAcceso(Exception):
     def __init__(self, codigo, mensaje):
         super().__init__(mensaje)
         self.status_code, self.detail = codigo, mensaje
 
 
+# POO: encapsula el ciclo de vida de sesiones y colabora con BaseDatos y Usuario.
 class ServicioAutenticacion:
     COOKIE = 'aula_sesion'
     DURACION = 8 * 60 * 60
@@ -49,6 +51,7 @@ class ServicioAutenticacion:
             db.execute('DELETE FROM sesiones_acceso WHERE token=?', (self.huella(token or ''),))
 
 
+# POO: concentra la política de roles; isinstance selecciona reglas por tipo explícito.
 class PoliticaAcceso:
     @staticmethod
     def cursos(sistema, usuario):

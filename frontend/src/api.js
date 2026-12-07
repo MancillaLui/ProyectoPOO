@@ -1,3 +1,4 @@
+// POO en JavaScript: herencia de Error y datos adicionales para errores de la API.
 export class ErrorApi extends Error {
   constructor(message, status, campos = []) {
     super(message);

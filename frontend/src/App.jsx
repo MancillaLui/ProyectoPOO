@@ -91,6 +91,7 @@ const nombrePagina = () =>
     ? location.hash.slice(1)
     : "inicio";
 
+// Componente funcional con hooks: presenta y coordina la POO ejecutada en Python.
 export default function App() {
   const [needsLogin, setNeedsLogin] = useState(false);
   const [unitId, setUnitId] = useState("");

@@ -13,6 +13,7 @@ from .vistas import VistaEvaluaciones, VistaTareas
 from .directorios import VistaInicio, VistaCursos, VistaDocentes, VistaDirectorioEstudiantes
 
 
+# POO: herencia de la ventana Tk; coordina vistas y un servicio académico.
 class Aplicacion(tk.Tk):
     """Compone las vistas y comparte su servicio de gestión académica."""
 

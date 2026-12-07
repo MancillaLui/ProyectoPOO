@@ -28,6 +28,7 @@ const personas = () => [
   },
 ];
 
+// Descriptores de formularios: configuración funcional, no subclases del dominio.
 export function crearFormulario(tipo, datos, curso, registro = {}) {
   const base = { method: "POST", fixed: {}, fields: [] };
   const cursos = datos.cursos.map((c) => ({

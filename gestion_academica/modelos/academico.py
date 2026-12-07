@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .usuarios import Docente, Estudiante
 
 
+# POO: entidad con identidad, estado y métodos para mantener sus relaciones.
 class Curso:
     def __init__(self, id_curso: str, nombre: str, grado: str):
         self._activo = True
@@ -40,6 +41,7 @@ class Curso:
         return unidad
 
     def _set_docente(self, docente: Docente) -> None:
+        # POO: asociación bidireccional; curso y docente conservan referencias coherentes.
         if self._docente and self in self._docente._cursos:
             self._docente._cursos.remove(self)
         self._docente = docente
@@ -58,6 +60,7 @@ class Curso:
     def grado(self) -> str: return self._grado
     @property
     def docente(self) -> Docente | None: return self._docente
+    # POO: copia superficial de la colección; los estudiantes siguen siendo los mismos objetos.
     @property
     def estudiantes(self) -> list[Estudiante]: return list(self._estudiantes)
     @property
@@ -73,6 +76,7 @@ class UnidadTematica:
         self._sesiones: list[SesionClase] = []          # composición 1..*
 
     def agregar_sesion(self, id_sesion: str, fecha: date, tema: str) -> SesionClase:
+        # POO: composición; la unidad crea y conserva sus propias sesiones.
         sesion = SesionClase(id_sesion, fecha, tema)
         self._sesiones.append(sesion)
         return sesion
@@ -88,6 +92,7 @@ class UnidadTematica:
 
 
 
+# POO: reúne objetos de asistencia, materiales y actividades de una clase.
 class SesionClase:
     def __init__(self, id_sesion: str, fecha: date, tema: str):
         self._id_sesion = id_sesion

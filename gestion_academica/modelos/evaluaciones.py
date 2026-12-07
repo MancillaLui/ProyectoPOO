@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .usuarios import Estudiante
 
 
+# POO: agrega preguntas; acepta cualquier subclase que cumpla el contrato de Pregunta.
 class Examen:
     def __init__(self, id_examen: str, titulo: str, duracion_minutos: int):
         self._id_examen = id_examen
@@ -37,6 +38,7 @@ class Examen:
 
 
 
+# POO: asocia una pregunta con la respuesta y encapsula su puntaje.
 class RespuestaEstudiante:
     def __init__(self, pregunta: Pregunta, respuesta_texto: str):
         self._pregunta = pregunta                # responde a 1 Pregunta
@@ -68,6 +70,7 @@ class RendicionExamen:
     def responder(self, pregunta: Pregunta, respuesta_texto: str) -> None:
         if pregunta not in self._examen.preguntas:
             raise ValueError("La pregunta no pertenece a este examen")
+        # POO: composición; la rendición crea y conserva sus objetos de respuesta.
         self._respuestas.append(RespuestaEstudiante(pregunta, respuesta_texto))
 
     def calificar_automatico(self) -> None:
@@ -76,6 +79,7 @@ class RendicionExamen:
             self._fecha_fin = datetime.now()
         for r in self._respuestas:
             if not r.pregunta.requiere_revision_manual():
+                # POO: despacho polimórfico; el tipo real de pregunta decide cómo evaluar.
                 r._set_puntaje(r.pregunta.evaluar(r.respuesta_texto))
 
     def calificar_manual(self, pregunta: Pregunta, puntaje: float) -> None:

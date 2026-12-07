@@ -15,6 +15,7 @@ from ..modelos.preguntas import (
 from ..modelos.usuarios import Administrador, Docente, Estudiante, Usuario
 
 
+# POO: servicio de aplicación; coordina entidades y delega sus reglas académicas.
 class SistemaAcademico:
     """Administra el curso activo y coordina operaciones entre sus entidades."""
 
@@ -24,6 +25,7 @@ class SistemaAcademico:
         self._sesion_id = None
         self._examen_id = None
         self._revision = 0
+        # POO: inyección por constructor; recibe colaboradores ya construidos.
         self._administrador = administrador
         self._docente = docente
         self._usuarios: list[Usuario] = []
@@ -33,6 +35,7 @@ class SistemaAcademico:
         self._curso: Curso | None = None
         self._revisadas: set[RendicionExamen] = set()
 
+    # POO: constructor alternativo; cls permite devolver un sistema inicializado.
     @classmethod
     def abrir_persistente(cls, ruta=None):
         from ..persistencia.repositorios import RepositorioSistema

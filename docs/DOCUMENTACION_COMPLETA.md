@@ -8,6 +8,8 @@
 
 Este documento reúne la instalación, el uso y la explicación técnica de la versión implementada. Se puede leer directamente en GitHub o abrir en un editor compatible con Markdown. Los diagramas utilizan Mermaid.
 
+La [guía de exposición de POO](GUIA_EXPOSICION_POO.md) desarrolla cada concepto con ejemplos reales y enlaza los comentarios explicativos añadidos al código.
+
 ## Índice
 
 1. [Descripción y alcance](#descripción-y-alcance)

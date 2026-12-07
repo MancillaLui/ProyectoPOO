@@ -3,6 +3,7 @@ from copy import deepcopy
 from functools import wraps
 
 
+# POO: conserva identidad y estado del grafo de entidades para poder restaurarlo.
 class EstadoObjetos:
     """Captura entidades conservando su identidad para las vistas que las consultan."""
 
@@ -39,6 +40,7 @@ class EstadoObjetos:
             objeto.__dict__.update(deepcopy(estado, memo))
 
 
+# Decorador de funciones: añade persistencia y utiliza el objeto EstadoObjetos.
 def operacion_persistente(metodo):
     @wraps(metodo)
     def ejecutar(sistema, *args, **kwargs):

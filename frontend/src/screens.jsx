@@ -769,6 +769,7 @@ export function Tasks({ course, teacher, students, openForm, staff, data }) {
   );
 }
 
+// La pantalla muestra resultados; el polimorfismo de evaluación reside en Python.
 export function Exams({ course, teacher, students, openForm, staff, admin }) {
   const [tab, setTab] = useState("resultados");
   const examen = course.examen;

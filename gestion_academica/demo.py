@@ -14,6 +14,7 @@ from .modelos.usuarios import Administrador, Docente, Estudiante, Usuario
 
 
 def main() -> None:
+    # POO: instanciación; cada llamada al constructor crea un usuario con identidad propia.
     # Usuarios
     admin = Administrador("ADM01", "Rosa", "Quispe", "rosa@colegio.edu", "admin123", "TOTAL")
     docente = Docente("DOC01", "Luis", "Huamán", "luis@colegio.edu", "doc123", "Matemática")

@@ -4,6 +4,8 @@ Aplicación web de gestión académica con React, una API FastAPI en Python y SQ
 
 La [documentación completa en Markdown](docs/DOCUMENTACION_COMPLETA.md) reúne instalación, manual por rol, explicación de carpetas y archivos, importaciones, POO, diagramas, API, base de datos y pruebas.
 
+Para preparar la exposición del curso, consulta la [guía de POO con ejemplos y comentarios del código](docs/GUIA_EXPOSICION_POO.md).
+
 ## Funcionalidades
 
 - **Usuarios y matrícula.** El administrador registra usuarios, asigna docentes a cursos y matricula estudiantes.

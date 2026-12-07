@@ -4,6 +4,7 @@ import hmac
 import secrets
 
 
+# POO: encapsula la creación y verificación del hash en una responsabilidad propia.
 class Credencial:
     ITERACIONES = 210_000
 

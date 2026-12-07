@@ -6,6 +6,7 @@ from ..modelos.preguntas import (
 )
 
 
+# POO: fábrica simple; construye subtipos de Pregunta a partir de una configuración.
 class FabricaPreguntas:
     def crear(self, codigo, datos):
         tipo, texto, puntos = datos['tipo'], datos['enunciado'].strip(), float(datos['puntaje'])

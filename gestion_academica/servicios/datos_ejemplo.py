@@ -7,6 +7,7 @@ from ..modelos.preguntas import (
 from ..modelos.usuarios import Administrador, Docente, Estudiante
 
 
+# POO: construye instancias y enlaza sus asociaciones en un escenario reproducible.
 class GeneradorDatosEjemplo:
     ASIGNATURAS = (
         ("Matemática", "Álgebra", "Ecuaciones lineales", "El resultado de 2 + 3 es 5.", "5", ["4", "5", "6"], "5"),

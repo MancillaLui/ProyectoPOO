@@ -6,6 +6,7 @@ from ..modelos.usuarios import Administrador, Docente, Estudiante
 from ..servicios.seguridad import PoliticaAcceso
 
 
+# POO: transforma entidades a datos públicos y utiliza un almacén recibido por constructor.
 class PresentacionAcademica:
     def __init__(self, archivos):
         self.archivos = archivos

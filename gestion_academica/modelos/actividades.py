@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from .usuarios import Estudiante
 
 
+# POO: asociación entre un estudiante y los datos de su asistencia.
 class Asistencia:
     def __init__(self, id_asistencia: str, fecha: date, estado: str, estudiante: Estudiante):
         self._id_asistencia = id_asistencia
@@ -27,6 +28,7 @@ class Asistencia:
 
 
 
+# POO: objeto que reúne los datos y la referencia de un recurso educativo.
 class MaterialDidactico:
     def __init__(self, id_material: str, titulo: str, tipo_formato: str, url_archivo: str):
         self._id_material = id_material
@@ -48,6 +50,7 @@ class MaterialDidactico:
 
 
 
+# POO: entidad responsable de sus instrucciones y colección de entregas.
 class Tarea:
     def __init__(self, id_tarea: str, titulo: str, descripcion: str, fecha_limite: date):
         self._id_tarea = id_tarea
@@ -72,6 +75,7 @@ class Tarea:
 
 
 
+# POO: encapsula el estado de una entrega y sus asociaciones con tarea y estudiante.
 class EntregaTarea:
     def __init__(self, id_entrega: str, archivo_enviado: str, estudiante: Estudiante,
                  tarea: Tarea):
@@ -91,6 +95,7 @@ class EntregaTarea:
         self._tarea._registrar_entrega(self)
 
     def calificar(self, nota: float, observaciones: str = "") -> None:
+        # POO: el objeto protege su regla de negocio antes de cambiar la nota.
         if not 0 <= nota <= 20:
             raise ValueError("Nota fuera de rango (0-20)")
         self._nota = nota

@@ -10,6 +10,7 @@ from .componentes import CampoFormulario as Campo
 from .componentes import Formulario, PanelDesplazable, TablaDatos
 
 
+# POO: clase base de vistas; reutiliza el contenedor y el acceso al servicio compartido.
 class VistaAcademica(ttk.Frame):
     """Comparte contexto y presentación de las pantallas del curso activo."""
 
@@ -84,6 +85,7 @@ class VistaEstudiantes(VistaAcademica):
         self.formulario(f"Asistencia de {estudiante.nombre}", [Campo("Asistencia", "PRESENTE", opciones=("PRESENTE", "AUSENTE", "TARDANZA"))], guardar)
 
 
+# POO: herencia y especialización de la vista común para trabajar con tareas.
 class VistaTareas(VistaAcademica):
     def __init__(self, parent, app):
         super().__init__(parent, app)

@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import contextmanager
 
 
+# POO: encapsula la ruta, el esquema y la apertura de conexiones SQLite.
 class BaseDatos:
     RUTA_PREDETERMINADA = Path(__file__).resolve().parents[2] / "datos" / "aula.db"
 

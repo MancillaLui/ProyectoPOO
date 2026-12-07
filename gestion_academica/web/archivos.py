@@ -4,6 +4,7 @@ import re
 from uuid import uuid4
 
 
+# POO: encapsula la carpeta administrada y sus operaciones de archivos.
 class AlmacenArchivos:
     LIMITE = 25 * 1024 * 1024
 

@@ -3,6 +3,7 @@ from tkinter import ttk
 from tkinter.font import families, nametofont
 
 
+# POO: agrupa la configuración visual en una clase con una responsabilidad concreta.
 class TemaVisual:
     FONDO = "#f5f6f8"
     SUPERFICIE = "#ffffff"

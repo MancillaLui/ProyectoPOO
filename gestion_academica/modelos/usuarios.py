@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from .academico import Curso, SesionClase
 
 
+# POO: clase base común; ABC sin métodos abstractos no impide instanciar Usuario.
 class Usuario(ABC):
     """Clase base con la identidad común de los usuarios de la plataforma."""
 
@@ -23,6 +24,7 @@ class Usuario(ABC):
         self._nombre = nombre
         self._apellido = apellido
         self._correo = correo
+        # POO: composición; cada usuario contiene un objeto Credencial.
         self._credencial = contrasenia if isinstance(contrasenia, Credencial) else Credencial(contrasenia)
 
     @property
@@ -36,6 +38,7 @@ class Usuario(ABC):
         if not nombre.strip() or not apellido.strip() or correo.count("@") != 1:
             raise ValueError("Revisa el nombre, apellido y correo.")
         self._nombre, self._apellido, self._correo = nombre, apellido, correo
+        # Selección por tipo explícito; aquí no hay sobrescritura polimórfica.
         if isinstance(self, Docente):
             self._especialidad = detalle
         elif isinstance(self, Estudiante):
@@ -55,6 +58,7 @@ class Usuario(ABC):
 
     @property
     def codigo_institucional(self) -> str: return self._codigo_institucional
+    # POO: propiedad de lectura; el atributo interno se modifica mediante métodos.
     @property
     def nombre(self) -> str: return self._nombre
     @property
@@ -67,9 +71,11 @@ class Usuario(ABC):
 
 
 
+# POO: herencia; Docente reutiliza la identidad y autenticación de Usuario.
 class Docente(Usuario):
     def __init__(self, codigo_institucional, nombre, apellido, correo, contrasenia,
                  especialidad: str):
+        # POO: super() inicializa la parte heredada antes de añadir la especialidad.
         super().__init__(codigo_institucional, nombre, apellido, correo, contrasenia)
         self._especialidad = especialidad
         self._cursos: list[Curso] = []          # imparte 1..*
@@ -110,6 +116,7 @@ class Docente(Usuario):
 
 
 
+# POO: especialización de Usuario con grado, sección y comportamiento de entrega.
 class Estudiante(Usuario):
     def __init__(self, codigo_institucional, nombre, apellido, correo, contrasenia,
                  grado: str, seccion: str):
@@ -122,6 +129,7 @@ class Estudiante(Usuario):
         return list(self._cursos)
 
     def entregar_tarea(self, tarea: Tarea, archivo_enviado: str) -> EntregaTarea:
+        # POO: colaboración; la entrega relaciona este estudiante (self) con la tarea.
         entrega = EntregaTarea(f"EN-{len(tarea.entregas) + 1}", archivo_enviado, self, tarea)
         entrega.enviar()
         return entrega
@@ -143,6 +151,7 @@ class Estudiante(Usuario):
 
 
 
+# POO: especialización de Usuario que coordina registros y asociaciones académicas.
 class Administrador(Usuario):
     def __init__(self, codigo_institucional, nombre, apellido, correo, contrasenia,
                  nivel_acceso: str):

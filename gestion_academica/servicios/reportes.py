@@ -4,6 +4,7 @@ from io import BytesIO, StringIO
 from xml.sax.saxutils import escape
 
 
+# POO: separa el cálculo del informe de sus formatos de salida.
 class ReporteAcademico:
     COLUMNAS = ('Curso', 'Código', 'Estudiante', 'Presentes', 'Ausentes', 'Tardanzas',
                 'Tareas pendientes', 'Tareas por calificar', 'Promedio tareas /20',
@@ -53,6 +54,7 @@ class ReporteAcademico:
         return filas
 
 
+# POO: contrato por comportamiento; exportar() también existe en ExportadorPDF.
 class ExportadorCSV:
     def exportar(self, columnas, filas):
         salida = StringIO(newline='')
@@ -65,6 +67,7 @@ class ExportadorCSV:
         return salida.getvalue().encode('utf-8-sig')
 
 
+# POO: implementa el mismo contrato exportar() sin heredar de ExportadorCSV.
 class ExportadorPDF:
     def exportar(self, columnas, filas):
         from reportlab.lib import colors

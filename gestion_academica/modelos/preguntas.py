@@ -4,12 +4,14 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 
+# POO: abstracción; todas las preguntas comparten datos y el contrato evaluar().
 class Pregunta(ABC):
     def __init__(self, id_pregunta: str, enunciado: str, puntaje: float):
         self._id_pregunta = id_pregunta
         self._enunciado = enunciado
         self._puntaje = puntaje
 
+    # POO: una subclase concreta debe implementar este método para instanciarse.
     @abstractmethod
     def evaluar(self, respuesta: str) -> float:
         """Devuelve el puntaje obtenido (0 .. puntaje) para la respuesta dada."""
@@ -26,6 +28,7 @@ class Pregunta(ABC):
 
 
 
+# POO: herencia y sobrescritura de evaluar() para comparar un valor lógico.
 class PreguntaVerdaderoFalso(Pregunta):
     def __init__(self, id_pregunta, enunciado, puntaje, respuesta_correcta: bool):
         super().__init__(id_pregunta, enunciado, puntaje)
@@ -37,6 +40,7 @@ class PreguntaVerdaderoFalso(Pregunta):
 
 
 
+# POO: herencia y sobrescritura de evaluar() para comparar texto normalizado.
 class PreguntaRespuestaCorta(Pregunta):
     def __init__(self, id_pregunta, enunciado, puntaje, respuesta_correcta: str):
         super().__init__(id_pregunta, enunciado, puntaje)
@@ -48,6 +52,7 @@ class PreguntaRespuestaCorta(Pregunta):
 
 
 
+# POO: herencia y sobrescritura de evaluar() para posponer la puntuación hasta la revisión manual.
 class PreguntaAbierta(Pregunta):
     def __init__(self, id_pregunta, enunciado, puntaje, criterio_evaluacion: str):
         super().__init__(id_pregunta, enunciado, puntaje)
@@ -64,6 +69,7 @@ class PreguntaAbierta(Pregunta):
 
 
 
+# POO: herencia y sobrescritura de evaluar() para comparar la opción seleccionada.
 class PreguntaOpcionMultiple(Pregunta):
     def __init__(self, id_pregunta, enunciado, puntaje, opciones: list[str],
                  respuesta_correcta: str):

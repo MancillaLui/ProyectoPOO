@@ -183,6 +183,7 @@ export function ContextSelector({
   );
 }
 
+// El formulario envía datos; FabricaPreguntas construye los objetos en Python.
 export function ExamBuilder({ onClose, onSave, busy, error }) {
   const [questions, setQuestions] = useState([
     {

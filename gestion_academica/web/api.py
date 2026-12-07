@@ -25,6 +25,7 @@ from .esquemas import (
 contexto_http = ContextVar('contexto_http', default=('', '', 'GET'))
 
 
+# POO: fachada HTTP que coordina servicios, presentación y almacenamiento.
 class ApiAcademica:
     def __init__(self, ruta=None):
         self.ruta = Path(ruta) if ruta is not None else BaseDatos.RUTA_PREDETERMINADA
@@ -177,6 +178,7 @@ def crear_app(ruta=None, directorio_frontend=None):
                             'pdf': (ExportadorPDF(), 'application/pdf')}
             if formato not in exportadores:
                 raise HTTPException(422, 'Elige json, csv o pdf.')
+            # POO: polimorfismo por comportamiento; ambos objetos ofrecen exportar().
             exportador, mime = exportadores[formato]
             return Response(exportador.exportar(informe.COLUMNAS, filas), media_type=mime,
                             headers={'Content-Disposition': f'attachment; filename="informe-academico.{formato}"'})

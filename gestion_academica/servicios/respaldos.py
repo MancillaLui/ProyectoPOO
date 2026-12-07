@@ -24,6 +24,7 @@ def conexion(ruta):
         db.close()
 
 
+# POO: recibe el almacén de archivos como colaborador y encapsula la recuperación.
 class GestorRespaldos:
     LIMITE = 250 * 1024 * 1024
 

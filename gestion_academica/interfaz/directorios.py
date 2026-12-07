@@ -152,6 +152,7 @@ class VistaDocentes(VistaAcademica):
                          Campo("Contraseña",tipo="clave"),Campo("Especialidad")], guardar, "Registrar docente")
 
 
+# POO: reutiliza la gestión de estudiantes y especializa su presentación como directorio.
 class VistaDirectorioEstudiantes(VistaEstudiantes):
     def _construir(self):
         filtros = ttk.Frame(self.cuerpo)

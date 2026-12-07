@@ -14,6 +14,7 @@ from ..modelos.preguntas import (
 from ..modelos.usuarios import Administrador, Docente, Estudiante
 
 
+# POO: repositorio; traduce filas a los tipos concretos de Usuario y viceversa.
 class RepositorioUsuarios:
     def guardar(self, conexion, usuarios):
         for u in usuarios:
@@ -36,6 +37,7 @@ class RepositorioUsuarios:
         return usuarios
 
 
+# POO: reconstruye cursos y reutiliza las mismas instancias de usuario en sus relaciones.
 class RepositorioAcademico:
     def guardar(self, conexion, cursos):
         sesiones = {}
@@ -81,6 +83,7 @@ class RepositorioAcademico:
         return cursos, sesiones
 
 
+# POO: persiste entidades de actividades conservando sus asociaciones.
 class RepositorioActividades:
     def guardar(self, conexion, sesiones):
         for pk_sesion, sesion in sesiones.items():
@@ -124,6 +127,7 @@ class RepositorioActividades:
             tareas[r["tarea"]]._registrar_entrega(entrega)
 
 
+# POO: reconstruye subtipos de Pregunta y las relaciones de exámenes y respuestas.
 class RepositorioEvaluaciones:
     def guardar(self, conexion, sesiones, revisadas):
         for pk_sesion, sesion in sesiones.items():
@@ -184,6 +188,7 @@ class RepositorioEvaluaciones:
         return revisadas
 
 
+# POO: excepción especializada que conserva el comportamiento base de ValueError.
 class ConflictoRevision(ValueError):
     """Otra instancia confirmó cambios desde la lectura del estado actual."""
 
@@ -196,6 +201,7 @@ class RepositorioSistema:
 
     def __init__(self, ruta=None):
         self.base = BaseDatos(ruta)
+        # POO: composición de colaboradores; el repositorio principal delega cada área.
         self.usuarios = RepositorioUsuarios()
         self.academico = RepositorioAcademico()
         self.actividades = RepositorioActividades()
